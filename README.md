@@ -10,6 +10,8 @@ The sections below detail:
 - The required steps to run the experiments
 - The results of the manuscript and how to create the tables and charts
 
+For Figure 5 of the manuscript that was done over S-LoRA, please refer to the [counterpart repository](https://github.com/FerranAgulloLopez/GPULLMAdapterOptimizationSLoRA).
+
 ### Code changes
 This repository includes modifications both to the benchmarking and server components of the vLLM serving system. Our main changes in these two components are the following:
 - Benchmark component: 
