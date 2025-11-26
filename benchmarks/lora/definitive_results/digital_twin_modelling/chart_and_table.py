@@ -387,7 +387,8 @@ def plot_results_small_2(
         simulated_simple_results_list: List[Dict[int, Dict[str, Dict[str, List[float]]]]],
         path: str,
         title: str,
-        metrics_labels: Dict[str, str]
+        metrics_labels: Dict[str, str],
+        poster: Optional[bool] = False,
 ) -> None:
     assert len(real_results_list) > 0
     plt.rcParams.update({
@@ -470,7 +471,10 @@ def plot_results_small_2(
                 else:
                     print('Wow')
 
-            axs[index_x].set_xlabel('adapter slots (#)')
+            if not poster:
+                axs[index_x].set_xlabel('adapter slots (#)')
+            else:
+                axs[index_x].set_xlabel('$PAR_{max}$')
 
         legend_elements_axis = [Patch(facecolor=line.get_color(), edgecolor='black', label=line.get_label()) for line in lines]
         # axs[index_x].legend(handles=legend_elements_axis, loc='upper right')
@@ -490,7 +494,11 @@ def plot_results_small_2(
     legend_elements += legend_elements_axis
     fig.legend(handles=legend_elements, loc='upper center', ncol=len(legend_elements), bbox_to_anchor=(0.5, 1.15))
 
-    plt.savefig(os.path.join(path, f'{title.replace(".", "")}_chart.pdf'), format='pdf', bbox_inches='tight', dpi=400)
+    if not poster:
+        name: str = f'{title.replace(".", "")}_chart.pdf'
+    else:
+        name: str = f'{title.replace(".", "")}_chart_poster.pdf'
+    plt.savefig(os.path.join(path, name), format='pdf', bbox_inches='tight', dpi=400)
 
 
 def create_table(
@@ -639,6 +647,20 @@ def main():
                 'itl': 'mean ITL (ms)',
                 'ttft': 'mean TTFT (ms)'
             }
+        )
+
+        plot_results_small_2(
+            labels_list,
+            real_results_list,
+            simulated_simple_results_list,
+            ROOT_PATH,
+            model,
+            {
+                'total_throughput': 'total throughput (toks/s)',
+                'itl': 'mean ITL (ms)',
+                'ttft': 'mean TTFT (ms)'
+            },
+            poster=True
         )
 
 

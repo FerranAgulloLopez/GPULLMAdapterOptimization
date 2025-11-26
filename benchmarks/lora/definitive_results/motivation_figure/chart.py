@@ -339,7 +339,8 @@ def plot_all_with_maximums_small(
         results_length: List[Dict[str, float]],
         results_slots: List[Dict[str, float]],
         dataset_label: str,
-        path: str
+        path: str,
+        poster: bool,
 ) -> None:
     plt.rcParams.update({
         'font.family': 'serif',
@@ -371,7 +372,7 @@ def plot_all_with_maximums_small(
         ('rank', 'Varying size', 'size (rank)', results_size),
         ('output_length', 'Varying output length', 'output length (toks)', results_length),
         ('rate', 'Varying rate', 'rate (reqs/s)', results_rate),
-        ('m', 'Varying slots', 'rate (reqs/s)', results_slots)
+        ('m', 'Varying slots' if not poster else 'Varying $PAR_{max}$', 'rate (reqs/s)', results_slots)
     ]):
         processed_results = __prepare_lines(
             results,
@@ -438,7 +439,7 @@ def plot_all_with_maximums_small(
                 label.set_ha('left')
                 label.set_position((-2 * width, 0))'''
 
-    plt.savefig(os.path.join(path, f'adapter_caching_problem.pdf'), format='pdf', bbox_inches='tight', dpi=400)
+    plt.savefig(os.path.join(path, f'adapter_caching_problem.pdf' if not poster else f'adapter_caching_problem_poster.pdf'), format='pdf', bbox_inches='tight', dpi=400)
 
 
 def main():
@@ -471,6 +472,17 @@ def main():
         results_slots,
         'MediumRequest',
         '.',
+        poster=False,
+    )
+
+    plot_all_with_maximums_small(
+        results_size,
+        results_rate,
+        results_length,
+        results_slots,
+        'MediumRequest',
+        '.',
+        poster=True,
     )
 
 
