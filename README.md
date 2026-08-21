@@ -99,5 +99,5 @@ Specifically, we have the following:
 ### How to cite
 If using these code modifications please cite this paper:
 ```
-Agulló, F., Oliveras, J., Wang, C., Gutiérrez-Torre, A., Tardieu, O., Youssef, A., Torres, J., & Berral, J. Ll. (2025). A Data-driven ML Approach for Maximizing Performance in LLM-Adapter Serving. In NeurIPS 2025 Machine Learning Systems (MLSys) Workshop.
+Agulló, F., Oliveras, J., Wang, C., Gutierrez-Torre, A., Tardieu, O., Youssef, A., Torres, J., Berral, J.L., 2025. A data-driven ml approach for maximizing performance in llm-adapter serving, in: 9th Machine Learning for Systems (ML for Systems) Workshop, NeurIPS 2025. Poster session, San Diego, CA.
 ```
